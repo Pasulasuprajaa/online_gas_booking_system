@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mt-4">
+            <div class="card-header">Search Booking</div>
+            <div class="card-body">
+                <form method="POST" action="">
+                    <div class="input-group mb-3">
+                        <input type="text" name="booking_number" class="form-control" placeholder="Enter Booking Number"
+                            required>
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </div>
+                </form>
+
+                {% if booking %}
+                <div class="mt-4">
+                    <h5>Booking Details</h5>
+                    <ul class="list-group">
+                        <li class="list-group-item"><strong>Booking Number:</strong> {{ booking.booking_number }}</li>
+                        <li class="list-group-item"><strong>Date:</strong> {{ booking.booking_date.strftime('%Y-%m-%d
+                            %H:%M') }}</li>
+                        <li class="list-group-item"><strong>Status:</strong>
+                            <span
+                                class="badge {% if booking.status=='Delivered' %}bg-success{% elif booking.status=='Cancelled' %}bg-danger{% else %}bg-info{% endif %}">
+                                {{ booking.status }}
+                            </span>
+                        </li>
+                        <li class="list-group-item"><strong>Delivery Staff:</strong> {{ booking.delivery_staff.username
+                            if booking.delivery_staff else 'Not Assigned' }}</li>
+                        <li class="list-group-item"><strong>Remarks:</strong> {{ booking.remarks or '-' }}</li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

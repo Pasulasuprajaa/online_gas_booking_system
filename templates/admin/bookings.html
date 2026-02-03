@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Manage Bookings</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Booking #</th>
+                        <th>Customer</th>
+                        <th>Address</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Assigned To</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.booking_number }}</td>
+                        <td>{{ booking.customer.username }}</td>
+                        <td>{{ booking.connection.address }}</td>
+                        <td>{{ booking.booking_date.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <span
+                                class="badge {% if booking.status=='Delivered' %}bg-success{% elif booking.status=='Cancelled' %}bg-danger{% else %}bg-info{% endif %}">
+                                {{ booking.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <form action="{{ url_for('update_booking_status', id=booking.id) }}" method="POST"
+                                class="d-flex">
+                                <select name="staff_id" class="form-select form-select-sm me-2">
+                                    <option value="">Select Staff</option>
+                                    {% for s in staff %}
+                                    <option value="{{ s.id }}" {% if booking.delivery_staff_id==s.id %}selected{% endif
+                                        %}>{{ s.username }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Assign</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form action="{{ url_for('update_booking_status', id=booking.id) }}" method="POST"
+                                class="d-flex gap-1">
+                                <input type="text" name="remarks" class="form-control form-control-sm"
+                                    placeholder="Remark" style="width: 100px;">
+                                {% if booking.status != 'Delivered' and booking.status != 'Cancelled' %}
+                                <button type="submit" name="action" value="Confirm"
+                                    class="btn btn-sm btn-success">Confirm</button>
+                                <button type="submit" name="action" value="Deliver"
+                                    class="btn btn-sm btn-dark">Deliver</button>
+                                <button type="submit" name="action" value="Cancel"
+                                    class="btn btn-sm btn-danger">Cancel</button>
+                                {% else %}
+                                <span class="text-muted">Closed</span>
+                                {% endif %}
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

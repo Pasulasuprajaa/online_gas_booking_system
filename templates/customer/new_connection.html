@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mt-4">
+            <div class="card-header">New Connection Request</div>
+            <div class="card-body">
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form.name.label(class="form-label") }}
+                            {{ form.name(class="form-control") }}
+                            {% for error in form.name.errors %}
+                            <span class="text-danger">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.gender.label(class="form-label") }}
+                            {{ form.gender(class="form-select") }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form.dob.label(class="form-label") }}
+                            {{ form.dob(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.nationality.label(class="form-label") }}
+                            {{ form.nationality(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form.marital_status.label(class="form-label") }}
+                            {{ form.marital_status(class="form-select") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.pin_code.label(class="form-label") }}
+                            {{ form.pin_code(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.address.label(class="form-label") }}
+                        {{ form.address(class="form-control") }}
+                    </div>
+                    <h5 class="mt-4">Next of Kin</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form.relative_name.label(class="form-label") }}
+                            {{ form.relative_name(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.relation_type.label(class="form-label") }}
+                            {{ form.relation_type(class="form-select") }}
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        {{ form.submit(class="btn btn-primary btn-lg") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

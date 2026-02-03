@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Admin Dashboard</h2>
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">New Connections</h5>
+                        <p class="card-text display-4">{{ stats.new_connections }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title">Approved</h5>
+                        <p class="card-text display-4">{{ stats.approved_connections }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-white bg-danger">
+                    <div class="card-body">
+                        <h5 class="card-title">Rejected</h5>
+                        <p class="card-text display-4">{{ stats.rejected_connections }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Bookings</h5>
+                        <p class="card-text display-4">{{ stats.total_bookings }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <h4>Quick Access</h4>
+            <div class="list-group list-group-horizontal">
+                <a href="#" class="list-group-item list-group-item-action">Manage Staff</a>
+                <a href="{{ url_for('admin_connections') }}" class="list-group-item list-group-item-action">Connection
+                    Requests</a>
+                <a href="#" class="list-group-item list-group-item-action">Bookings</a>
+                <a href="#" class="list-group-item list-group-item-action">Reports</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
